@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Clínica Dental Romano | Mollet del Vallès</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Clínica Dental Romano en Mollet del Vallès. Comprometidos con la excelencia y la confianza. Atención profesional y cercana." />
+
+  <!-- TIPOGRAFÍA -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary: #00c9a7;
+      --primary-dark: #00a387;
+      --secondary: #0052cc;
+      --bg-dark: #050816;
+      --bg-card: #0f172a;
+      --text-main: #e5e7eb;
+      --text-muted: #9ca3af;
+      --accent: #38bdf8;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --shadow-soft: 0 18px 40px rgba(15, 23, 42, 0.7);
+      --shadow-sm: 0 10px 25px rgba(15, 23, 42, 0.6);
+      --transition-fast: all 0.25s ease;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top left, #1f2937 0, #020617 35%, #000 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(18px);
+      background: linear-gradient(to right, rgba(15,23,42,0.92), rgba(15,23,42,0.85));
+      border-bottom: 1px solid rgba(148,163,184,0.25);
+    }
+
+    .nav {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0.9rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.75rem;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+    }
+
+    .logo-pill {
+      width: 48px;
+      height: 48px;
+      border-radius: 999px;
+      background: conic-gradient(from 180deg at 50% 50%, #22d3ee, #a855f7, #22c55e, #22d3ee);
+      padding: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 30px rgba(34,211,238,0.35);
+    }
+
+    .logo-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: inherit;
+      background: radial-gradient(circle at 30% 0%, #0f172a 0, #020617 60%, #000 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #e5e7eb;
+      font-weight: 700;
+      font-size: 1.1rem;
+      letter-spacing: 0.03em;
+    }
+
+    .nav-title {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+
+    .nav-title h1 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .nav-title span {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.65rem;
+      font-size: 0.92rem;
+    }
+
+    .nav-links a {
+      position: relative;
+      color: var(--text-muted);
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -6px;
+      width: 0;
+      height: 2px;
+      border-radius: 999px;
+      background: linear-gradient(to right, var(--primary), var(--accent));
+      transition: width 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text-main);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-cta {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .btn {
+      border-radius: 999px;
+      padding: 0.55rem 1.1rem;
+      border: 1px solid rgba(148,163,184,0.5);
+      background: radial-gradient(circle at 0 0, rgba(56,189,248,0.12) 0, rgba(15,23,42,0.95) 45%, #020617 100%);
+      color: var(--text-main);
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      cursor: pointer;
+      transition: var(--transition-fast);
+    }
+
+    .btn span.icon {
+      font-size: 1.1rem;
+    }
+
+    .btn-primary {
+      border: none;
+      background: linear-gradient(120deg, var(--primary), var(--accent));
+      color: #0b1120;
+      font-weight: 600;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+      box-shadow: 0 14px 28px rgba(8,47,73,0.7);
+    }
+
+    .btn-outline:hover {
+      border-color: rgba(148,163,184,0.8);
+      background: rgba(15,23,42,0.9);
+      transform: translateY(-1px);
+    }
+
+    main {
+      flex: 1;
+    }
+
+    .page {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem 3.5rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: 2.4rem;
+      align-items: flex-start;
+    }
+
+    @media (max-width: 900px) {
+      .nav-links {
+        display: none;
+      }
+      .page {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .nav {
+        padding-inline: 1rem;
+      }
+      .page {
+        padding-inline: 1rem;
+      }
+    }
+
+    /* HERO IZQUIERDO */
+
+    .hero {
+      display: flex;
+      flex-direction: column;
+      gap: 1.8rem;
+    }
+
+    .hero-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148,163,184,0.45);
+      background: radial-gradient(circle at 0 0, rgba(34,197,94,0.18) 0, rgba(15,23,42,0.95) 45%, transparent 100%);
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+    }
+
+    .hero-label-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #22c55e;
+      box-shadow: 0 0 12px rgba(34,197,94,0.9);
+    }
+
+    /* Imagen principal hero */
+    .hero-image-wrapper {
+      position: relative;
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 22px 50px rgba(15,23,42,0.85);
+      border: 1px solid rgba(148,163,184,0.4);
+    }
+
+    .hero-image-wrapper img {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+    }
+
+    .hero-image-label {
+      position: absolute;
+      left: 16px;
+      bottom: 16px;
+      padding: 0.35rem 0.8rem;
+      border-radius: 999px;
+      background: rgba(15,23,42,0.88);
+      border: 1px solid rgba(148,163,184,0.6);
+      font-size: 0.78rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .hero-image-label span.dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #22c55e;
+    }
+
+    .hero-title {
+      font-size: clamp(1.9rem, 3vw, 2.25rem);
+      line-height: 1.25;
+      letter-spacing: 0.02em;
+    }
+
+    .hero-title span.highlight {
+      background: linear-gradient(120deg, #22d3ee, #a855f7, #22c55e);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero-subtitle {
+      margin-top: 0.7rem;
+      font-size: 0.98rem;
+      color: var(--text-muted);
+      max-width: 32rem;
+    }
+
+    .hero-rating {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+      font-size: 0.9rem;
+    }
+
+    .stars {
+      display: inline-flex;
+      gap: 0.12rem;
+      color: #fbbf24;
+      font-size: 1.1rem;
+    }
+
+    .hero-rating-pill {
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148,163,184,0.4);
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .hero-rating-pill span.dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: #22c55e;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-top: 0.5rem;
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 1.2rem;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .hero-tag {
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148,163,184,0.35);
+      background: rgba(15,23,42,0.75);
+    }
+
+    .hero-quotes {
+      margin-top: 1.3rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 0.9rem;
+    }
+
+    @media (max-width: 700px) {
+      .hero-quotes {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .quote-card {
+      border-radius: var(--radius-md);
+      background: radial-gradient(circle at 0 0, rgba(56,189,248,0.18) 0, rgba(15,23,42,0.98) 45%, #020617 100%);
+      border: 1px solid rgba(148,163,184,0.45);
+      padding: 0.95rem 1rem;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .quote-card::before {
+      content: "“";
+      position: absolute;
+      top: -16px;
+      right: 12px;
+      font-size: 4.2rem;
+      color: rgba(148,163,184,0.14);
+    }
+
+    .quote-author {
+      margin-top: 0.65rem;
+      font-size: 0.8rem;
+      color: var(--text-main);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .quote-author span.role {
+      color: var(--text-muted);
+      font-size: 0.75rem;
+    }
+
+    .side-panel {
+      border-radius: var(--radius-lg);
+      background: radial-gradient(circle at 0 0, rgba(15,118,110,0.5) 0, rgba(15,23,42,0.98) 45%, #020617 100%);
+      border: 1px solid rgba(148,163,184,0.55);
+      box-shadow: var(--shadow-soft);
+      padding: 1.4rem 1.35rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.3rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .side-panel::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 0 0, rgba(56,189,248,0.15) 0, transparent 50%),
+        radial-gradient(circle at 100% 0, rgba(168,85,247,0.18) 0, transparent 50%);
+      opacity: 0.85;
+      pointer-events: none;
+      mix-blend-mode: screen;
+    }
+
+    .side-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .side-header h2 {
+      font-size: 1rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .side-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      background: rgba(15,23,42,0.9);
+      border: 1px solid rgba(34,197,94,0.5);
+      font-size: 0.78rem;
+      color: #bbf7d0;
+    }
+
+    .side-status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #22c55e;
+      box-shadow: 0 0 14px rgba(34,197,94,0.9);
+    }
+
+    .side-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: 1.1rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    @media (max-width: 900px) {
+      .side-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      border-radius: var(--radius-md);
+      background: rgba(15,23,42,0.92);
+      border: 1px solid rgba(148,163,184,0.45);
+      padding: 0.9rem 0.9rem;
+    }
+
+    .card h3 {
+      font-size: 0.88rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--text-muted);
+      margin-bottom: 0.55rem;
+    }
+
+    .info-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      font-size: 0.86rem;
+    }
+
+    .info-item {
+      display: flex;
+      gap: 0.65rem;
+      align-items: flex-start;
+    }
+
+    .info-icon {
+      font-size: 1rem;
+      width: 1.4rem;
+      margin-top: 0.1rem;
+    }
+
+    .info-content span.label {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .info-content span.value {
+      font-size: 0.9rem;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      margin-top: 0.4rem;
+      padding: 0.28rem 0.7rem;
+      border-radius: 999px;
+      background: rgba(30,64,175,0.9);
+      font-size: 0.78rem;
+      color: #e0f2fe;
+    }
+
+    .badge span.dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: #38bdf8;
+    }
+
+    .schedule-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      font-size: 0.82rem;
+    }
+
+    .schedule-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.32rem 0.4rem;
+      border-radius: 999px;
+      transition: var(--transition-fast);
+    }
+
+    .schedule-row span.day {
+      text-transform: capitalize;
+      color: var(--text-muted);
+    }
+
+    .schedule-row span.time {
+      font-weight: 500;
+      color: var(--text-main);
+    }
+
+    .schedule-row.closed span.time {
+      color: #fecaca;
+    }
+
+    .schedule-row.highlight {
+      background: rgba(56,189,248,0.2);
+    }
+
+    .schedule-row.highlight span.day {
+      color: #e0f2fe;
+    }
+
+    .schedule-row.highlight span.time {
+      color: #f9fafb;
+    }
+
+    .schedule-note {
+      margin-top: 0.55rem;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .side-footer {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      margin-top: 0.7rem;
+      font-size: 0.82rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .pill-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.35rem 0.8rem;
+      border-radius: 999px;
+      background: rgba(15,23,42,0.92);
+      border: 1px solid rgba(148,163,184,0.5);
+      cursor: pointer;
+      transition: var(--transition-fast);
+    }
+
+    .pill-link:hover {
+      background: rgba(15,23,42,1);
+      transform: translateY(-1px);
+      border-color: rgba(148,163,184,0.8);
+    }
+
+    footer {
+      border-top: 1px solid rgba(148,163,184,0.25);
+      background: rgba(5,8,22,0.95);
+    }
+
+    .footer-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem 1.4rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      gap: 0.8rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-inner a {
+      color: var(--accent);
+    }
+
+    .tooltip {
+      position: relative;
+    }
+
+    .tooltip::after {
+      content: attr(data-tooltip);
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: -1.9rem;
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      background: rgba(15,23,42,0.95);
+      border: 1px solid rgba(148,163,184,0.6);
+      color: var(--text-muted);
+      font-size: 0.74rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: 0.12s ease;
+      white-space: nowrap;
+      z-index: 10;
+    }
+
+    .tooltip:hover::after {
+      opacity: 1;
+      bottom: -2.15rem;
+    }
+
+    /* Galería pequeña debajo del hero */
+    .mini-gallery {
+      margin-top: 1.4rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .mini-gallery-item {
+      flex: 1 1 130px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(148,163,184,0.4);
+      background: rgba(15,23,42,0.9);
+    }
+
+    .mini-gallery-item img {
+      display: block;
+      width: 100%;
+      height: 90px;
+      object-fit: cover;
+    }
+
+    .mini-gallery-caption {
+      padding: 0.35rem 0.6rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="nav">
+      <div class="nav-left">
+        <div class="logo-pill tooltip" data-tooltip="Clínica Dental Romano">
+          <div class="logo-inner">CR</div>
+        </div>
+        <div class="nav-title">
+          <h1>Clínica Dental Romano</h1>
+          <span>Mollet del Vallès · Comprometidos con la excelencia</span>
+        </div>
+      </div>
+
+      <div class="nav-links">
+        <a href="#inicio">Inicio</a>
+        <a href="#informacion">Información</a>
+        <a href="#horarios">Horarios</a>
+        <a href="#contacto">Contacto</a>
+      </div>
+
+      <div class="nav-cta">
+        <button class="btn btn-outline tooltip" data-tooltip="Llamar ahora" id="call-btn">
+          <span class="icon">☎</span>
+          <span>935 93 89 11</span>
+        </button>
+        <button class="btn btn-primary tooltip" data-tooltip="Reservar cita" id="cta-btn">
+          <span class="icon">✦</span>
+          <span>Reservar cita</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page" id="inicio">
+      <div class="hero">
+        <div class="hero-label">
+          <span class="hero-label-dot"></span>
+          <span>Atención dental honesta, cercana y profesional</span>
+        </div>
+
+        <!-- Imagen principal del hero -->
+        <div class="hero-image-wrapper">
+          <img src="https://images.pexels.com/photos/3779705/pexels-photo-3779705.jpeg?auto=compress&cs=tinysrgb&w=1200"
+               alt="Paciente siendo atendido en clínica dental moderna" />
+          <div class="hero-image-label">
+            <span class="dot"></span>
+            <span>Clínica con tecnología moderna y trato humano.</span>
+          </div>
+        </div>
+
+        <div>
+          <h2 class="hero-title">
+            Sonríe con confianza en una clínica
+            <span class="highlight">comprometida con la excelencia</span>
+          </h2>
+          <p class="hero-subtitle">
+            En Clínica Dental Romano llevamos décadas cuidando la salud bucodental de Mollet del Vallès con un trato
+            personal, diagnóstico preciso y una gran pasión por la profesión.
+          </p>
+        </div>
+
+        <div class="hero-rating">
+          <div class="stars">
+            <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+          </div>
+          <span>Valoración 4,8 · 84 reseñas en Google Maps</span>
+          <div class="hero-rating-pill">
+            <span class="dot"></span>
+            <span>Muchos pacientes repiten desde hace más de 40 años.</span>
+          </div>
+        </div>
+
+        <div class="hero-cta-row">
+          <button class="btn btn-primary" id="agenda-btn">
+            <span class="icon">⏱</span>
+            <span>Ver horarios y pedir cita</span>
+          </button>
+          <button class="btn btn-outline" id="maps-btn">
+            <span class="icon">📍</span>
+            <span>Cómo llegar</span>
+          </button>
+        </div>
+
+        <div class="hero-tags">
+          <span class="hero-tag">Diagnóstico acertado y honesto</span>
+          <span class="hero-tag">Ambiente agradable y profesional</span>
+          <span class="hero-tag">Amigable con la comunidad LGBTQ+</span>
+        </div>
+
+        <div class="hero-quotes">
+          <div class="quote-card">
+            <p>
+              «Excelente trato personal y mucha profesionalidad, estamos muy agradecidos. Ambiente agradable,
+              rápidos y profesionales, los recomendamos.»
+            </p>
+            <div class="quote-author">
+              <span>Paciente de la clínica</span>
+              <span class="role">Reseña en Google Maps</span>
+            </div>
+          </div>
+
+          <div class="quote-card">
+            <p>
+              «Llevo 10 años atendiéndome en la clínica. Es un honor tener al profesional más calificado, sensible,
+              con buen humor y una gran calidad humana. Es barato para la alta calidad que ofrece.»
+            </p>
+            <div class="quote-author">
+              <span>Luis Alberto</span>
+              <span class="role">Paciente · 10 años de confianza</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pequeña galería de imágenes -->
+        <div class="mini-gallery">
+          <div class="mini-gallery-item">
+            <img src="https://images.pexels.com/photos/3845733/pexels-photo-3845733.jpeg?auto=compress&cs=tinysrgb&w=600"
+                 alt="Instrumental dental limpio preparado para la consulta" />
+            <div class="mini-gallery-caption">
+              Instrumental preparado y protocolo de higiene estricto.
+            </div>
+          </div>
+          <div class="mini-gallery-item">
+            <img src="https://images.pexels.com/photos/3055659/pexels-photo-3055659.jpeg?auto=compress&cs=tinysrgb&w=600"
+                 alt="Profesional dental explicando tratamiento a paciente" />
+            <div class="mini-gallery-caption">
+              Explicación clara de cada tratamiento al paciente.
+            </div>
+          </div>
+          <div class="mini-gallery-item">
+            <img src="https://images.pexels.com/photos/3779703/pexels-photo-3779703.jpeg?auto=compress&cs=tinysrgb&w=600"
+                 alt="Equipo dental trabajando en una clínica moderna" />
+            <div class="mini-gallery-caption">
+              Equipo con experiencia y tecnología actualizada.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PANEL DERECHO IGUAL QUE ANTES (información + horarios) -->
+      <aside class="side-panel" id="informacion">
+        <div class="side-header">
+          <h2>Información y horarios</h2>
+          <div class="side-status" id="open-status">
+            <span class="side-status-dot"></span>
+            <span id="status-text">Abierto ahora</span>
+          </div>
+        </div>
+
+        <div class="side-grid">
+          <div class="card">
+            <h3>CLÍNICA</h3>
+            <div class="info-list">
+              <div class="info-item">
+                <div class="info-icon">📍</div>
+                <div class="info-content">
+                  <span class="label">Dirección</span>
+                  <span class="value">
+                    carrer Gaietà Vinzia 3, 1º3º · 08100 Mollet del Vallès (Barcelona)
+                  </span>
+                </div>
+              </div>
+
+              <div class="info-item" id="contacto">
+                <div class="info-icon">☎</div>
+                <div class="info-content">
+                  <span class="label">Teléfono</span>
+                  <span class="value">
+                    <a href="tel:935938911">935 93 89 11</a>
+                  </span>
+                </div>
+              </div>
+
+              <div class="info-item">
+                <div class="info-icon">🌐</div>
+                <div class="info-content">
+                  <span class="label">Redes sociales</span>
+                  <span class="value">
+                    <a href="https://www.facebook.com/c.d.romano" target="_blank" rel="noopener">
+                      Facebook: Clínica Dental Romano
+                    </a>
+                  </span>
+                  <span class="value" style="margin-top:0.25rem;">
+                    <a href="https://www.instagram.com/clinicadentalromanomollet/" target="_blank" rel="noopener">
+                      Instagram: @clinicadentalromanomollet
+                    </a>
+                  </span>
+                </div>
+              </div>
+
+              <div class="info-item">
+                <div class="info-icon">🏳️‍🌈</div>
+                <div class="info-content">
+                  <span class="label">Compromiso</span>
+                  <span class="value">
+                    Clínica amigable con la comunidad LGBTQ+ y con trato cercano a todas las personas.
+                  </span>
+                </div>
+              </div>
+
+              <span class="badge">
+                <span class="dot"></span>
+                <span>Pacientes desde hace más de 40 años confían en la clínica.</span>
+              </span>
+            </div>
+          </div>
+
+          <div class="card" id="horarios">
+            <h3>HORARIOS</h3>
+            <div class="schedule-list" id="schedule-list"></div>
+            <p class="schedule-note">
+              Los horarios pueden variar en festivos. Si tienes alguna urgencia, llámanos y te orientaremos.
+            </p>
+          </div>
+        </div>
+
+        <div class="side-footer">
+          <button class="pill-link" id="maps-footer">
+            <span class="icon">🗺</span>
+            <span>Ver en Google Maps</span>
+          </button>
+
+          <button class="pill-link" id="route-footer">
+            <span class="icon">🚗</span>
+            <span>Ruta desde tu ubicación</span>
+          </button>
+
+          <button class="pill-link" id="whatsapp-footer">
+            <span class="icon">💬</span>
+            <span>Enviar al teléfono</span>
+          </button>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <span>© <span id="year"></span> Clínica Dental Romano · Mollet del Vallès</span>
+      <span>Desarrollado con cariño para la clínica · Diseño web moderno</span>
+    </div>
+  </footer>
+
+  <script>
+    const schedule = [
+      { day: "lunes", ranges: ["9:00–13:00"] },
+      { day: "martes", ranges: ["9:00–13:00", "16:00–21:00"] },
+      { day: "miércoles", ranges: ["9:00–13:00"] },
+      { day: "jueves", ranges: ["9:00–13:00", "16:00–21:00"] },
+      { day: "viernes", ranges: ["9:00–13:00"] },
+      { day: "sábado", ranges: [], closed: true },
+      { day: "domingo", ranges: [], closed: true },
+    ];
+
+    function renderSchedule() {
+      const container = document.getElementById("schedule-list");
+      container.innerHTML = "";
+
+      const now = new Date();
+      const todayIndex = (now.getDay() + 6) % 7;
+
+      schedule.forEach((entry, index) => {
+        const row = document.createElement("div");
+        row.classList.add("schedule-row");
+
+        if (entry.closed) {
+          row.classList.add("closed");
+        }
+        if (index === todayIndex) {
+          row.classList.add("highlight");
+        }
+
+        const daySpan = document.createElement("span");
+        daySpan.classList.add("day");
+        daySpan.textContent = entry.day;
+
+        const timeSpan = document.createElement("span");
+        timeSpan.classList.add("time");
+        timeSpan.textContent = entry.closed ? "Cerrado" : entry.ranges.join(" · ");
+
+        row.appendChild(daySpan);
+        row.appendChild(timeSpan);
+        container.appendChild(row);
+      });
+    }
+
+    function updateStatus() {
+      const now = new Date();
+      const day = (now.getDay() + 6) % 7;
+      const hour = now.getHours();
+      const minutes = now.getMinutes();
+
+      const statusText = document.getElementById("status-text");
+      const statusDot = document.querySelector(".side-status-dot");
+
+      const isOpenNow = (day >= 0 && day <= 4 && (
+        (hour > 9 && hour < 13) ||
+        (hour === 9 && minutes >= 0 && minutes <= 59) ||
+        (hour === 12 && minutes >= 0 && minutes <= 59) ||
+        ((day === 1 || day === 3) && (
+          (hour > 16 && hour < 21) ||
+          (hour === 16 && minutes >= 0 && minutes <= 59) ||
+          (hour === 20 && minutes >= 0 && minutes <= 59)
+        ))
+      ));
+
+      if (isOpenNow) {
+        statusText.textContent = "Abierto ahora";
+        statusDot.style.background = "#22c55e";
+        statusDot.style.boxShadow = "0 0 14px rgba(34,197,94,0.9)";
+      } else {
+        statusText.textContent = "Cerrado en este momento";
+        statusDot.style.background = "#f97316";
+        statusDot.style.boxShadow = "0 0 14px rgba(248,113,113,0.9)";
+      }
+    }
+
+    function setupButtons() {
+      const callBtn = document.getElementById("call-btn");
+      const ctaBtn = document.getElementById("cta-btn");
+      const agendaBtn = document.getElementById("agenda-btn");
+      const mapsBtn = document.getElementById("maps-btn");
+      const mapsFooter = document.getElementById("maps-footer");
+      const routeFooter = document.getElementById("route-footer");
+      const whatsappFooter = document.getElementById("whatsapp-footer");
+
+      callBtn.addEventListener("click", () => {
+        window.location.href = "tel:935938911";
+      });
+
+      ctaBtn.addEventListener("click", () => {
+        document.getElementById("contacto").scrollIntoView({ behavior: "smooth" });
+      });
+
+      agendaBtn.addEventListener("click", () => {
+        document.getElementById("horarios").scrollIntoView({ behavior: "smooth" });
+      });
+
+      mapsBtn.addEventListener("click", () => {
+        window.open("https://maps.google.com/?q=Cl%C3%ADnica+Dental+Romano+Mollet+del+Vall%C3%A8s", "_blank");
+      });
+
+      mapsFooter.addEventListener("click", () => {
+        window.open("https://maps.google.com/?q=Cl%C3%ADnica+Dental+Romano+Mollet+del+Vall%C3%A8s", "_blank");
+      });
+
+      routeFooter.addEventListener("click", () => {
+        window.open("https://www.google.com/maps/dir/?api=1&destination=Cl%C3%ADnica+Dental+Romano+Mollet+del+Vall%C3%A8s", "_blank");
+      });
+
+      whatsappFooter.addEventListener("click", () => {
+        alert("Puedes guardar el teléfono 935 93 89 11 en tu móvil y escribirnos por WhatsApp si lo prefieres.");
+      });
+    }
+
+    function setYear() {
+      document.getElementById("year").textContent = new Date().getFullYear();
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      renderSchedule();
+      updateStatus();
+      setupButtons();
+      setYear();
+      setInterval(updateStatus, 5 * 60 * 1000);
+    });
+  </script>
+</body>
+</html>
